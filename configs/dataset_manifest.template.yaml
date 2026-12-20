@@ -1,0 +1,40 @@
+# Copy this file for each dataset release. Replace every placeholder.
+dataset:
+  name: "REPLACE_WITH_DATASET_NAME"
+  version: "0.1.0"
+  description: "Describe the dataset and its intended role in Oryu training."
+  created_at_utc: "YYYY-MM-DD"
+  maintainer: "REPLACE_WITH_MAINTAINER"
+
+sources:
+  - name: "REPLACE_WITH_SOURCE_NAME"
+    url: "https://example.org/source"
+    acquired_at_utc: "YYYY-MM-DD"
+    license: "REPLACE_WITH_LICENSE_IDENTIFIER_OR_TERMS"
+    permission_basis: "REPLACE_WITH_DOCUMENTED_PERMISSION_OR_LICENSE_BASIS"
+    allowed_uses: ["REPLACE_WITH_ALLOWED_USE"]
+    attribution_required: true
+    source_version: "REPLACE_WITH_VERSION_OR_SNAPSHOT"
+    sha256: "REPLACE_WITH_SOURCE_OR_ARCHIVE_SHA256"
+
+processing:
+  code_revision: "REPLACE_WITH_GIT_COMMIT"
+  languages: ["REPLACE_WITH_LANGUAGE_CODES"]
+  normalization: "Describe text normalization without discarding needed provenance."
+  exact_deduplication: "Describe method and version."
+  near_deduplication: "Describe method and thresholds, or state not performed."
+  quality_filtering: "Describe methods and thresholds, or state not performed."
+  pii_review: "Describe review, removal and escalation process."
+  safety_filtering: "Describe filtering policy and method."
+
+splits:
+  train: "REPLACE_WITH_FILE_LIST_OR_SPLIT_IDENTIFIER"
+  validation: "REPLACE_WITH_FILE_LIST_OR_SPLIT_IDENTIFIER"
+  test: "REPLACE_WITH_HELD_OUT_TEST_SPLIT_IDENTIFIER"
+  split_seed: 1337
+  contamination_review: "Describe overlap checks against evaluation sets."
+
+review:
+  legal_review_status: "NOT_REVIEWED"
+  privacy_review_status: "NOT_REVIEWED"
+  known_limitations: ["REPLACE_WITH_LIMITATIONS"]

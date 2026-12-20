@@ -1,0 +1,29 @@
+# Single-GPU or single-node DDP server experiment template. Adjust batch size, context and steps
+# to actual GPU memory and the final dataset. Not a universal capacity promise.
+model:
+  vocab_size: 16000        # Replaced by the trained tokenizer vocabulary.
+  block_size: 1024
+  d_model: 512
+  n_layers: 8
+  n_heads: 8
+  n_kv_heads: 4
+  multiple_of: 128
+  dropout: 0.0
+  norm_eps: 0.00001
+  rope_theta: 10000.0
+
+training:
+  batch_size: 8
+  grad_accum_steps: 4
+  max_steps: 10000
+  eval_interval: 250
+  eval_iters: 25
+  save_interval_steps: 500
+  precision: bf16
+  learning_rate: 0.0003
+  min_learning_rate: 0.00003
+  warmup_steps: 500
+  weight_decay: 0.1
+  grad_clip: 1.0
+  seed: 1337
+  device: auto

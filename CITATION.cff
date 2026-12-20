@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use Oryu Training Framework in research, please cite this software."
+title: "Oryu Training Framework"
+abstract: >-
+  An open research codebase for training decoder-only Oryu-family language models
+  from random initialization and running supervised and answer-verifiable reasoning
+  post-training experiments.
+type: software
+version: 1.0.1
+date-released: 2026-12-21
+license: Apache-2.0

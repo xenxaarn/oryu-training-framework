@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oryu-training-framework"
+version = "1.0.1"
+description = "Open research framework for pretraining and reasoning post-training of the Oryu model family."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [{ name = "Oryu contributors" }]
+keywords = ["language-model", "transformer", "pytorch", "llm", "from-scratch"]
+dependencies = [
+  "numpy>=1.26",
+  "tokenizers>=0.20",
+  "safetensors>=0.4",
+  "PyYAML>=6.0",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6", "build>=1.2"]
+hub = ["transformers>=4.45,<5", "huggingface_hub>=0.25", "protobuf>=4.25"]
+
+[project.scripts]
+oryu-prepare = "oryu.prepare_data:main"
+oryu-train = "oryu.train:main"
+oryu-generate = "oryu.generate:main"
+oryu-smoke-test = "oryu.smoke_test:main"
+oryu-sft-train = "oryu.reasoning.sft:main"
+oryu-grpo-train = "oryu.reasoning.grpo_train:main"
+oryu-evaluate = "oryu.evaluate:main"
+oryu-data-audit = "oryu.audit_data:main"
+oryu-export-hf = "oryu.export_hf:main"
+oryu-push-hf = "oryu.push_hf:main"
+oryu-evaluate-lm = "oryu.evaluate_lm:main"
+oryu-model-info = "oryu.model_info:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]

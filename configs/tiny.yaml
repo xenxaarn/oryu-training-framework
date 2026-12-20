@@ -1,0 +1,28 @@
+# CPU-friendly configuration for engineering tests, not a useful pretrained model.
+model:
+  vocab_size: 512        # Replaced by the vocabulary size of the trained tokenizer.
+  block_size: 128
+  d_model: 128
+  n_layers: 4
+  n_heads: 4
+  n_kv_heads: 2
+  multiple_of: 64
+  dropout: 0.0
+  norm_eps: 0.00001
+  rope_theta: 10000.0
+
+training:
+  batch_size: 4
+  grad_accum_steps: 1
+  max_steps: 100
+  eval_interval: 20
+  eval_iters: 5
+  save_interval_steps: 50
+  precision: "no"
+  learning_rate: 0.0003
+  min_learning_rate: 0.00003
+  warmup_steps: 5
+  weight_decay: 0.1
+  grad_clip: 1.0
+  seed: 1337
+  device: auto

@@ -1,0 +1,30 @@
+# Python
+build/
+dist/
+.coverage
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Local datasets, tokenizers and training outputs
+data/
+artifacts/
+runs/
+*.bin
+*.safetensors
+*.pt
+*.pth
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
